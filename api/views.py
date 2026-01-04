@@ -71,8 +71,24 @@ def deleteNote(request, pk):
 @api_view(['POST'])
 def createNote(request):
     data = request.data
+
+    body = data.get('body')
+
+    if not body:
+        return Response(
+            {"error": "body field is required"},
+            status=400
+        )
+
     note = Note.objects.create(
-        body=data['body']
+        body=body
     )
+
     serializer = NoteSerializer(note, many=False)
-    return Response(serializer.data)
+    return Response(serializer.data, status=201)
+
+
+from django.http import JsonResponse
+
+def health(request):
+    return JsonResponse({"status": "ok"}, status=200)

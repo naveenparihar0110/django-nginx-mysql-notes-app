@@ -1,30 +1,75 @@
-# Simple Notes App for TWS Community
-This is a simple notes app built with React and Django.
+# Simple Notes App – Django, Nginx & MySQL (Dockerized)
 
-## Requirements
-1. Python 3.9
-2. Node.js
-3. React
+This is a simple Notes application built using **Django** with **MySQL** as the database and **Nginx** as a reverse proxy.
+The entire application is containerized using **Docker and Docker Compose**.
 
-## Installation
-1. Clone the repository
-```
-git clone https://github.com/LondheShubham153/django-notes-app.git
-```
+This project is created as part of hands-on learning and DevOps practice.
 
-2. Build the app
-```
-docker build -t notes-app .
-```
+---
 
-3. Run the app
-```
-docker run -d -p 8000:8000 notes-app:latest
-```
+## Tech Stack
+- Backend: Django (Python 3.9)
+- Database: MySQL
+- Reverse Proxy: Nginx
+- Containerization: Docker & Docker Compose
+- OS: Linux
 
-## Nginx
+---
 
-Install Nginx reverse proxy to make this application available
+## Architecture Overview
 
-`sudo apt-get update`
-`sudo apt install nginx`
+Client
+|
+| HTTP (80)
+v
+Nginx (Reverse Proxy)
+|
+| Internal Docker Network
+v
+Django Application
+|
+v
+MySQL Database (Persistent Volume)
+
+
+---
+
+## Prerequisites
+- Docker
+- Docker Compose
+
+(No need to install Python, MySQL, or Nginx locally)
+
+---
+
+## Project Structure
+
+django-nginx-mysql-notes-app/
+├── backend/ # Django application
+├── nginx/ # Nginx configuration
+├── docker-compose.yml
+├── Dockerfile
+├── .env.example
+├── .gitignore
+└── README.md
+
+
+---
+
+## Environment Variables
+Create a `.env` file in the root directory:
+
+```env
+DJANGO_SECRET_KEY=your_secret_key
+DJANGO_DEBUG=False
+
+MYSQL_DATABASE=notesdb
+MYSQL_USER=notesuser
+MYSQL_PASSWORD=notessecret
+MYSQL_ROOT_PASSWORD=rootsecret
+
+---
+
+## Run the Application
+docker-compose up --build
+
